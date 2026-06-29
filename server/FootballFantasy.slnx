@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/FootballFantasy.Api/FootballFantasy.Api.csproj" />
+    <Project Path="src/FootballFantasy.Application/FootballFantasy.Application.csproj" />
+    <Project Path="src/FootballFantasy.Domain/FootballFantasy.Domain.csproj" />
+    <Project Path="src/FootballFantasy.Infrastructure/FootballFantasy.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/FootballFantasy.IntegrationTests/FootballFantasy.IntegrationTests.csproj" />
+    <Project Path="tests/FootballFantasy.UnitTests/FootballFantasy.UnitTests.csproj" />
+  </Folder>
+</Solution>
