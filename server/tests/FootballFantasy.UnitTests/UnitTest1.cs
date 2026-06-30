@@ -1,10 +1,4 @@
-﻿namespace FootballFantasy.UnitTests;
-
-public class UnitTest1
-{
-    [Fact]
-    public void Test1()
-    {
-
-    }
-}
+// This file is intentionally kept as a placeholder.
+// Real unit tests live in the Players/ subfolder.
+// Run tests with: dotnet test
+namespace FootballFantasy.UnitTests;

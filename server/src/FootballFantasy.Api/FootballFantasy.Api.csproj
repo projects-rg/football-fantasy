@@ -4,14 +4,58 @@
     <TargetFramework>net10.0</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
+    <!--
+      UserSecretsId: A unique ID that links this project to a local secrets store on your machine.
+      When you run "dotnet user-secrets set ...", it saves to a file identified by this ID.
+      This keeps secrets OUT of source control. Never delete this or check in the secrets file.
+    -->
+    <UserSecretsId>football-fantasy-api-secrets</UserSecretsId>
   </PropertyGroup>
 
   <ItemGroup>
+    <!--
+      Microsoft.AspNetCore.OpenApi: Built-in .NET 10 package that generates an OpenAPI (Swagger)
+      JSON document describing all your API endpoints. Other tools (like Scalar) read this file
+      to build a human-friendly UI.
+    -->
     <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.9" />
+
+    <!--
+      Scalar.AspNetCore: Renders a beautiful, interactive API docs UI at /scalar/v1.
+      This is Microsoft's recommended UI companion for the built-in OpenAPI support in .NET 9/10.
+      Think of it as "Swagger UI but better".
+    -->
+    <PackageReference Include="Scalar.AspNetCore" Version="2.5.0" />
+
+    <!--
+      Asp.Versioning.Mvc: Adds API versioning support. This lets you route requests to
+      /api/v1/players or /api/v2/players to different controller actions. Essential for
+      public APIs that can't break existing clients when you make changes.
+    -->
+    <PackageReference Include="Asp.Versioning.Mvc" Version="8.1.0" />
+
+    <!--
+      Asp.Versioning.Mvc.ApiExplorer: Integrates API versioning with the OpenAPI document
+      generator so that Scalar/Swagger knows about your versioned routes.
+    -->
+    <PackageReference Include="Asp.Versioning.Mvc.ApiExplorer" Version="8.1.0" />
+
+    <!--
+      Microsoft.EntityFrameworkCore.Design: Provides the design-time tools needed for
+      "dotnet ef migrations add" and "dotnet ef database update".
+      PrivateAssets="all" means this package is ONLY used during development tooling —
+      it is NOT included in the published production output.
+    -->
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.9">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
   </ItemGroup>
 
   <ItemGroup>
+    <!-- The API project depends on Application (for service interfaces and DTOs) -->
     <ProjectReference Include="..\FootballFantasy.Application\FootballFantasy.Application.csproj" />
+    <!-- The API project depends on Infrastructure (to register DbContext and repositories in DI) -->
     <ProjectReference Include="..\FootballFantasy.Infrastructure\FootballFantasy.Infrastructure.csproj" />
   </ItemGroup>
 

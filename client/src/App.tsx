@@ -1,122 +1,107 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import heroImg from './assets/hero.png'
-import './App.css'
+import { Routes, Route, Navigate, Link } from 'react-router-dom';
+import { PlayersPage } from './pages/PlayersPage';
 
+/*
+  PURPOSE: The root component of the React application.
+  Defines top-level routing and the navigation bar.
+
+  HOW REACT ROUTER WORKS:
+  React Router v7 listens to the browser's URL.
+  When the URL changes (user clicks a link or navigates), React Router renders
+  the matching <Route> component without reloading the page (Single Page App behavior).
+
+  <Routes>: Container for all your route definitions.
+  <Route path="..." element={<Component />}>: When URL matches 'path', render 'element'.
+  <Navigate to="...">: Redirect — when matched, immediately navigate to the target URL.
+
+  ADDING A NEW PAGE:
+  1. Create the page component in src/pages/YourPage.tsx
+  2. Import it here
+  3. Add <Route path="/your-path" element={<YourPage />} />
+  4. Add a <Link to="/your-path">Label</Link> in the nav below
+
+  INTERACTIONS:
+  - Wrapped by BrowserRouter in main.tsx (which provides the routing context)
+  - Imports and routes to PlayersPage
+*/
 function App() {
-  const [count, setCount] = useState(0)
-
   return (
     <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
+      {/* Navigation Bar */}
+      <nav style={styles.nav}>
+        <div style={styles.navContent}>
+          <Link to="/" style={styles.brand}>
+            ⚽ Football Fantasy
+          </Link>
+          <div style={styles.navLinks}>
+            {/*
+              <Link> renders an <a> tag that React Router intercepts.
+              Clicking it changes the URL without a page reload — the matching
+              <Route> re-renders the content area below.
+            */}
+            <Link to="/players" style={styles.navLink}>Players</Link>
+            {/* Add more nav links here as you add pages */}
+          </div>
         </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.tsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
+      </nav>
 
-      <div className="ticks"></div>
+      {/* Page Content */}
+      <main style={styles.main}>
+        <Routes>
+          {/* Redirect / to /players */}
+          <Route path="/" element={<Navigate to="/players" replace />} />
 
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
+          {/* Players CRUD page */}
+          <Route path="/players" element={<PlayersPage />} />
 
-      <div className="ticks"></div>
-      <section id="spacer"></section>
+          {/*
+            Add more routes here as you build the application:
+            <Route path="/teams" element={<TeamsPage />} />
+            <Route path="/leagues" element={<LeaguesPage />} />
+
+            Catch-all 404:
+            <Route path="*" element={<NotFoundPage />} />
+          */}
+        </Routes>
+      </main>
     </>
-  )
+  );
 }
 
-export default App
+export default App;
+
+const styles = {
+  nav: {
+    background: '#1565c0',
+    padding: '0 24px',
+    boxShadow: '0 2px 4px rgba(0,0,0,0.2)',
+  },
+  navContent: {
+    maxWidth: '960px',
+    margin: '0 auto',
+    display: 'flex' as const,
+    alignItems: 'center' as const,
+    height: '56px',
+    gap: '32px',
+  },
+  brand: {
+    color: 'white',
+    textDecoration: 'none',
+    fontWeight: 700 as const,
+    fontSize: '20px',
+  },
+  navLinks: {
+    display: 'flex' as const,
+    gap: '24px',
+  },
+  navLink: {
+    color: 'rgba(255,255,255,0.85)',
+    textDecoration: 'none',
+    fontSize: '15px',
+    fontWeight: 500 as const,
+  },
+  main: {
+    minHeight: 'calc(100vh - 56px)',
+    background: '#f5f5f5',
+  },
+};

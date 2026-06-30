@@ -1,4 +1,4 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
@@ -8,10 +8,21 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="coverlet.collector" Version="6.0.4" />
-    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />
+    <!-- xunit: The test framework. [Fact] and [Theory] come from here. -->
     <PackageReference Include="xunit" Version="2.9.3" />
+    <!-- xunit.runner.visualstudio: Allows Visual Studio and "dotnet test" to discover xunit tests. -->
     <PackageReference Include="xunit.runner.visualstudio" Version="3.1.4" />
+    <!-- Microsoft.NET.Test.Sdk: Required scaffolding to run tests with dotnet test. -->
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />
+    <PackageReference Include="coverlet.collector" Version="6.0.4" />
+
+    <!--
+      NSubstitute: A mocking/substitution library. It lets us create fake implementations
+      of interfaces. For example, Substitute.For<IPlayerRepository>() creates a fake
+      repository that returns whatever we tell it to — no real database needed.
+      This keeps unit tests fast and isolated.
+    -->
+    <PackageReference Include="NSubstitute" Version="5.3.0" />
   </ItemGroup>
 
   <ItemGroup>
@@ -19,6 +30,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <!-- Unit tests test the Application and Domain layers only. No Infrastructure, no API. -->
     <ProjectReference Include="..\..\src\FootballFantasy.Application\FootballFantasy.Application.csproj" />
     <ProjectReference Include="..\..\src\FootballFantasy.Domain\FootballFantasy.Domain.csproj" />
   </ItemGroup>

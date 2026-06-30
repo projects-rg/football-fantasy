@@ -4,7 +4,10 @@
 ## Get latest from `dotnet new gitignore`
 
 # dotenv files
-.env
+# .env.development and .env.production are committed as value-free templates
+# .env*.local files hold real values and must never be committed
+.env.local
+.env.*.local
 
 # User-specific files
 *.rsuser
